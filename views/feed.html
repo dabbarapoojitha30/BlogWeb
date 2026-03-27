@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feed - BlogWeb</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/feed" class="nav-logo">BlogWeb</a>
+            <div class="nav-links">
+                <a href="/profile" class="nav-link"><span class="current-username">Profile</span></a>
+                <form action="/auth/logout" method="POST" style="display:inline;">
+                    <button type="submit" class="nav-button">Logout</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <!-- Create Post Section -->
+        <div class="create-post-section">
+            <form id="create-post-form" enctype="multipart/form-data">
+                <textarea name="text" id="post-text-area" placeholder="What's on your mind?" required></textarea>
+                <div class="form-actions">
+                    <label class="file-label file-input-wrapper">
+                        📸 Photo 
+                        <input type="file" name="image" accept="image/*">
+                    </label>
+                    <div class="post-action-right">
+                        <select name="category" class="category-select" required>
+                            <option value="Life">Life</option>
+                            <option value="Motivation">Motivation</option>
+                            <option value="Love">Love</option>
+                            <option value="Study">Study</option>
+                        </select>
+                        <button type="submit" class="post-btn">Post</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Filters Section -->
+        <div class="filters">
+            <div>
+                Sort:
+                <select id="sort-select" class="filter-select">
+                    <option value="newest">Newest</option>
+                    <option value="mostLiked">Most Liked</option>
+                </select>
+            </div>
+            <div>
+                Filter:
+                <select id="category-select" class="filter-select">
+                    <option value="">All Categories</option>
+                    <option value="Motivation">Motivation</option>
+                    <option value="Love">Love</option>
+                    <option value="Life">Life</option>
+                    <option value="Study">Study</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Feed Container -->
+        <div id="feed-container">
+            <div class="loading">Loading posts...</div>
+        </div>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - BlogWeb</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/feed" class="nav-logo">BlogWeb</a>
+            <div class="nav-links">
+                <a href="/feed" class="nav-link">Feed</a>
+                <form action="/auth/logout" method="POST" style="display:inline;">
+                    <button type="submit" class="nav-button">Logout</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <span class="current-username-initial"></span>
+            </div>
+            <div class="profile-info">
+                <h2 class="current-username">Username</h2>
+                <div class="profile-stats">
+                    <span><span id="profile-post-count" class="stat-bold">0</span> posts</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Feed Container -->
+        <div id="profile-container">
+            <div class="loading">Loading posts...</div>
+        </div>
+    </div>
+
+    <script src="/script.js"></script>
+    <script>
+        // Update initial
+        document.addEventListener('DOMContentLoaded', () => {
+             const checkUser = setInterval(() => {
+                 if(currentUser) {
+                     const initial = currentUser.username[0].toUpperCase();
+                     document.querySelectorAll('.current-username-initial').forEach(el => el.textContent = initial);
+                     clearInterval(checkUser);
+                 }
+             }, 100);
+        });
+    </script>
+</body>
+</html>

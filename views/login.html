@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - BlogWeb</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <h1 class="logo">BlogWeb</h1>
+        <form class="auth-form" action="/auth/login" method="POST">
+            <input type="email" name="email" class="auth-input" placeholder="Email" required>
+            <input type="password" name="password" class="auth-input" placeholder="Password" required>
+            <button type="submit" class="auth-btn">Log In</button>
+        </form>
+        <div class="auth-switch">
+            <p>Don't have an account? <a href="/signup">Sign up</a></p>
+        </div>
+    </div>
+</body>
+</html>
